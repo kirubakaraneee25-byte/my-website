@@ -42,6 +42,10 @@
       font-size: 16px;
       color: #fff;
       cursor: pointer;
+      margin-top: 10px;
+    }
+    .nav-btn {
+      background: #007bff;
     }
   </style>
 </head>
@@ -60,22 +64,27 @@
     <label>Papaya: <input type="number" id="papaya"></label>
 
     <button onclick="savePrices()">Save Prices</button>
+    <button class="nav-btn" onclick="goToBilling()">➡ Go to Billing</button>
   </div>
 
   <script>
     function savePrices() {
       let prices = {
-        Apple: document.getElementById("apple").value || 0,
-        Mango: document.getElementById("mango").value || 0,
-        Banana: document.getElementById("banana").value || 0,
-        Orange: document.getElementById("orange").value || 0,
-        "Green Grapes": document.getElementById("greenGrapes").value || 0,
-        "Black Grapes": document.getElementById("blackGrapes").value || 0,
-        Pineapple: document.getElementById("pineapple").value || 0,
-        Papaya: document.getElementById("papaya").value || 0
+        Apple: Number(document.getElementById("apple").value) || 0,
+        Mango: Number(document.getElementById("mango").value) || 0,
+        Banana: Number(document.getElementById("banana").value) || 0,
+        Orange: Number(document.getElementById("orange").value) || 0,
+        "Green Grapes": Number(document.getElementById("greenGrapes").value) || 0,
+        "Black Grapes": Number(document.getElementById("blackGrapes").value) || 0,
+        Pineapple: Number(document.getElementById("pineapple").value) || 0,
+        Papaya: Number(document.getElementById("papaya").value) || 0
       };
       localStorage.setItem("fruitPrices", JSON.stringify(prices));
       alert("✅ Prices saved successfully for today!");
+    }
+
+    function goToBilling() {
+      window.location.href = "billing.html";
     }
   </script>
 </body>

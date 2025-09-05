@@ -20,7 +20,7 @@
       font-weight: bold;
     }
     .container {
-      max-width: 500px;
+      max-width: 600px;
       margin: 30px auto;
       padding: 20px;
       background: rgba(255,255,255,0.95);
@@ -48,6 +48,7 @@
     .add-btn { background: #28a745; color: #fff; }
     .final-btn { background: #007bff; color: #fff; }
     .new-btn { background: #e83e8c; color: #fff; }
+    .nav-btn { background: #6f42c1; color: #fff; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -76,6 +77,7 @@
           <th>Fruit</th>
           <th>Weight (g)</th>
           <th>Price (₹)</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody id="cartTable"></tbody>
@@ -84,16 +86,22 @@
     <h3 id="finalPrice"></h3>
     <button class="final-btn" onclick="getFinal()">Get Final Price</button>
     <button class="new-btn" onclick="newCustomer()">New Customer</button>
+    <button class="nav-btn" onclick="goToSettings()">⚙ Go to Settings</button>
   </div>
 
   <script>
     let cart = [];
     let prices = JSON.parse(localStorage.getItem("fruitPrices")) || {};
 
-    // Load fruits into dropdown
     function loadFruits() {
       let fruitSelect = document.getElementById("fruit");
       fruitSelect.innerHTML = "";
+
+      if (Object.keys(prices).length === 0) {
+        alert("⚠ No fruit prices found! Please set prices first in settings.html");
+        return;
+      }
+
       for (let fruit in prices) {
         let option = document.createElement("option");
         option.value = fruit;
@@ -124,19 +132,30 @@
     function updateCart() {
       let tbody = document.getElementById("cartTable");
       tbody.innerHTML = "";
-      cart.forEach(item => {
+      cart.forEach((item, index) => {
         tbody.innerHTML += `
           <tr>
             <td>${item.fruit}</td>
             <td>${item.grams}</td>
             <td>₹${item.total.toFixed(2)}</td>
+            <td><button onclick="removeItem(${index})">❌</button></td>
           </tr>`;
       });
+
+      let runningTotal = cart.reduce((sum, item) => sum + item.total, 0);
+      document.getElementById("finalPrice").innerText =
+        "Running Total: ₹" + runningTotal.toFixed(2);
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
     }
 
     function getFinal() {
       let total = cart.reduce((sum, item) => sum + item.total, 0);
-      document.getElementById("finalPrice").innerText = "Final Price: ₹" + total.toFixed(2);
+      document.getElementById("finalPrice").innerText =
+        "Final Price: ₹" + total.toFixed(2);
     }
 
     function newCustomer() {
@@ -144,6 +163,10 @@
       updateCart();
       document.getElementById("finalPrice").innerText = "";
       alert("Ready for next customer!");
+    }
+
+    function goToSettings() {
+      window.location.href = "settings.html";
     }
 
     loadFruits();
